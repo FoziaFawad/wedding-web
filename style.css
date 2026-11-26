@@ -1,0 +1,721 @@
+/* ==========================================================================
+   OSAMA & YUSRA Wedding Invitation - Comprehensive Design System
+   ========================================================================== */
+
+:root {
+  --primary-maroon: #7A2020;
+  --maroon-dark: #4D1212;
+  --maroon-light: #8B2E2E;
+  --gold: #C9A96E;
+  --gold-light: #E8CFA0;
+  --gold-dark: #9A7B3E;
+  --cream: #FFF8F0;
+  --cream-soft: #FAF3EA;
+  --parchment: #FDF9F3;
+  --border-gold: #E8D5C4;
+  --text-dark: #3A1F1F;
+  --text-subtle: #7A5C5C;
+  --shadow-soft: 0 15px 35px rgba(122, 32, 32, 0.12);
+  --shadow-strong: 0 25px 50px rgba(0, 0, 0, 0.25);
+  
+  --font-amiri: 'Amiri', Georgia, serif;
+  --font-cinzel: 'Cinzel', serif;
+  --font-body: 'Montserrat', sans-serif;
+}
+
+/* Reset & Base Setup */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--maroon-dark);
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   Ambient Background Layer
+   -------------------------------------------------------------------------- */
+.fixed-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  background-image: url('https://media.base44.com/images/public/6a4a291a1e0c2c44162c0ed5/ddf5371a1_background.jpg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: brightness(0.95) saturate(1.05);
+}
+
+.floating-particles {
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  background: radial-gradient(circle, rgba(232, 207, 160, 0.8) 0%, rgba(201, 169, 110, 0) 70%);
+  border-radius: 50%;
+  animation: floatUp 12s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(105vh) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Opening Envelope Landing Modal
+   -------------------------------------------------------------------------- */
+.envelope-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #1a0505;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.8s;
+  overflow: hidden;
+}
+
+.envelope-modal.hidden-modal {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-video-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.envelope-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+}
+
+.envelope-overlay-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: radial-gradient(circle at center, rgba(122, 32, 32, 0.3) 0%, rgba(26, 5, 5, 0.75) 100%);
+  text-align: center;
+  z-index: 10;
+}
+
+.opening-emblem {
+  width: 190px;
+  max-width: 75vw;
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+  margin-bottom: 2.5rem;
+}
+
+.open-btn {
+  background: rgba(255, 248, 240, 0.2);
+  border: 1px solid rgba(255, 248, 240, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--cream);
+  padding: 0.9rem 2.8rem;
+  border-radius: 50px;
+  font-family: var(--font-cinzel);
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.open-btn:hover {
+  background: rgba(255, 248, 240, 0.35);
+  border-color: var(--gold-light);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 15px 35px rgba(201, 169, 110, 0.3);
+}
+
+.open-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.85;
+}
+
+.scroll-hint-text {
+  font-family: var(--font-cinzel);
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.scroll-chevron {
+  width: 14px;
+  height: 14px;
+  border-right: 2px solid var(--gold-light);
+  border-bottom: 2px solid var(--gold-light);
+  transform: rotate(45deg);
+  animation: chevronBounce 1.8s infinite ease-in-out;
+}
+
+@keyframes chevronBounce {
+  0%, 100% { transform: translateY(0) rotate(45deg); opacity: 0.4; }
+  50% { transform: translateY(8px) rotate(45deg); opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   Floating Audio Control Button
+   -------------------------------------------------------------------------- */
+.audio-control-wrapper {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 1000;
+}
+
+.audio-btn {
+  background: rgba(253, 249, 243, 0.85);
+  border: 1px solid var(--gold);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.audio-btn:hover {
+  background: var(--cream);
+  transform: scale(1.05);
+}
+
+.audio-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+}
+
+.audio-bars .bar {
+  width: 2.5px;
+  background-color: var(--primary-maroon);
+  border-radius: 2px;
+  height: 4px;
+}
+
+.audio-btn.playing .audio-bars .bar:nth-child(1) { animation: soundbar 0.8s ease-in-out infinite alternate; }
+.audio-btn.playing .audio-bars .bar:nth-child(2) { animation: soundbar 1.1s ease-in-out infinite alternate 0.2s; }
+.audio-btn.playing .audio-bars .bar:nth-child(3) { animation: soundbar 0.9s ease-in-out infinite alternate 0.4s; }
+.audio-btn.playing .audio-bars .bar:nth-child(4) { animation: soundbar 1.2s ease-in-out infinite alternate 0.1s; }
+
+@keyframes soundbar {
+  0% { height: 3px; }
+  100% { height: 14px; }
+}
+
+.audio-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary-maroon);
+}
+
+/* Admin Button */
+.admin-btn {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 1000;
+  background: rgba(253, 249, 243, 0.85);
+  border: 1px solid var(--border-gold);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.5rem 0.9rem;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  font-size: 0.7rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary-maroon);
+  transition: all 0.3s ease;
+}
+
+.admin-btn:hover {
+  background: var(--cream);
+  border-color: var(--gold);
+  transform: scale(1.05);
+}
+
+/* --------------------------------------------------------------------------
+   Main Container Layout
+   -------------------------------------------------------------------------- */
+.main-wrapper {
+  width: 100%;
+  max-width: 480px;
+  padding: 2rem 1rem;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.glass-card-container {
+  background: rgba(255, 248, 240, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-gold);
+  border-radius: 20px;
+  box-shadow: var(--shadow-strong);
+  overflow: hidden;
+  position: relative;
+  padding: 3rem 1.5rem 2.5rem;
+}
+
+/* Ornate Frame Accents */
+.ornate-border-top,
+.ornate-border-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, transparent 0%, var(--gold-light) 25%, var(--gold) 50%, var(--gold-light) 75%, transparent 100%);
+}
+
+.ornate-border-top { top: 0; }
+.ornate-border-bottom { bottom: 0; }
+
+.section {
+  text-align: center;
+  padding: 2.2rem 0;
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   Section 1: Islamic Blessing & Quran
+   -------------------------------------------------------------------------- */
+.ornate-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 1.8rem;
+}
+
+.ornate-divider.mt-8 {
+  margin-top: 2rem;
+  margin-bottom: 0;
+}
+
+.ornate-divider .line {
+  width: 45px;
+  height: 1px;
+}
+
+.ornate-divider .line.left {
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+
+.ornate-divider .line.right {
+  background: linear-gradient(to left, transparent, var(--gold));
+}
+
+.ornate-divider .diamond {
+  color: var(--gold);
+  font-size: 0.65rem;
+}
+
+.bismillah-arabic {
+  font-family: var(--font-amiri);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary-maroon);
+  line-height: 1.4;
+  margin-bottom: 0.6rem;
+}
+
+.bismillah-translation {
+  font-family: var(--font-cinzel);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--maroon-light);
+  opacity: 0.85;
+  margin-bottom: 1.8rem;
+}
+
+.gold-gradient-line {
+  width: 90px;
+  height: 1px;
+  margin: 0 auto 1.8rem;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.quran-quote-wrapper {
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 0 0.5rem;
+}
+
+.quran-quote {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #5A3535;
+  margin-bottom: 1rem;
+}
+
+.quran-citation {
+  font-family: var(--font-cinzel);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--primary-maroon);
+  font-style: normal;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+/* --------------------------------------------------------------------------
+   Section 2: Couple Emblem & Name
+   -------------------------------------------------------------------------- */
+.couple-section {
+  padding-top: 1rem;
+  padding-bottom: 2.5rem;
+}
+
+.emblem-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.couple-emblem {
+  width: 220px;
+  max-width: 80%;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(122, 32, 32, 0.15));
+}
+
+.couple-names {
+  font-family: var(--font-amiri);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-maroon);
+  line-height: 1.05;
+  margin-bottom: 0.8rem;
+}
+
+.couple-names .ampersand {
+  font-family: var(--font-cinzel);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--gold-dark);
+  margin: 0 0.2rem;
+}
+
+.gold-divider-short {
+  width: 50px;
+  height: 2px;
+  background: var(--gold);
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Section 3: Scratch-To-Reveal Save The Date
+   -------------------------------------------------------------------------- */
+.section-title-uppercase {
+  font-family: var(--font-cinzel);
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--maroon-light);
+  opacity: 0.8;
+  margin-bottom: 1.8rem;
+}
+
+.scratch-card-container {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  height: 220px;
+  margin: 0 auto 1.2rem;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(122, 32, 32, 0.12);
+  border: 1px solid var(--border-gold);
+}
+
+.revealed-content {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #FFFDF8 0%, #FAF3E6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+}
+
+.revealed-inner {
+  text-align: center;
+}
+
+.revealed-icon {
+  font-size: 1.4rem;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.revealed-date {
+  font-family: var(--font-amiri);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-maroon);
+  margin-bottom: 0.25rem;
+}
+
+.revealed-line {
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0.35rem auto;
+}
+
+.revealed-venue {
+  font-family: var(--font-cinzel);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 0.2rem;
+}
+
+.revealed-time {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--text-subtle);
+  margin-bottom: 1rem;
+}
+
+.location-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--primary-maroon);
+  color: var(--cream);
+  padding: 0.5rem 1.2rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: var(--font-cinzel);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(122, 32, 32, 0.2);
+}
+
+.location-link-btn:hover {
+  background: var(--maroon-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(122, 32, 32, 0.3);
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: none;
+  transition: opacity 0.8s ease;
+}
+
+.scratch-instruction,
+.calendar-mark-text {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--maroon-light);
+  opacity: 0.7;
+}
+
+.calendar-mark-text {
+  color: var(--primary-maroon);
+  font-weight: 600;
+  opacity: 1;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Section 4: Live Countdown Timer
+   -------------------------------------------------------------------------- */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.countdown-card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 0.9rem 0.4rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease;
+}
+
+.countdown-card:hover {
+  transform: translateY(-3px);
+}
+
+.countdown-value {
+  display: block;
+  font-family: var(--font-cinzel);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-maroon);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.countdown-label {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  font-weight: 500;
+}
+
+
+/* --------------------------------------------------------------------------
+   Scroll Animations
+   -------------------------------------------------------------------------- */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Media Queries & Responsiveness
+   -------------------------------------------------------------------------- */
+@media (max-width: 360px) {
+  .main-wrapper {
+    padding: 1rem 0.5rem;
+  }
+  .glass-card-container {
+    padding: 1.8rem 0.9rem 1.2rem;
+  }
+  .couple-names {
+    font-size: 1.6rem;
+  }
+  .couple-names .ampersand {
+    font-size: 1.1rem;
+  }
+  .bismillah-arabic {
+    font-size: 1.6rem;
+  }
+  .revealed-date {
+    font-size: 1.3rem;
+  }
+  .revealed-venue {
+    font-size: 0.95rem;
+  }
+  .revealed-time {
+    font-size: 0.68rem;
+  }
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .main-wrapper {
+    max-width: 500px;
+    padding: 3rem 1rem;
+  }
+  .glass-card-container {
+    padding: 3.5rem 2.2rem 3rem;
+  }
+  .couple-names {
+    font-size: 2.4rem;
+  }
+  .bismillah-arabic {
+    font-size: 2.3rem;
+  }
+}
