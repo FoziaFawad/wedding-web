@@ -1,0 +1,14 @@
+# OS and editor temporary files
+.DS_Store
+Thumbs.db
+*.log
+
+# Keep shared debug config if needed, or ignore personal workspace settings:
+# .vscode/*
+# !.vscode/launch.json
+
+# Future Node.js / environment files (safe to keep ready)
+node_modules/
+.env
+.env.*
+!.env.example
